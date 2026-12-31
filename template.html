@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product recommender demo</title>
+<style>:root{--bg:#f3f5fb;--fg:#172044;--card:#fff;--hi:#3346c9}@media(prefers-color-scheme:dark){:root{--bg:#121730;--fg:#e8ebfa;--card:#1d2445;--hi:#9aa8ff}}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Verdana,sans-serif;max-width:900px;margin:auto;padding:24px}
+h1{font:2rem Georgia,serif}button{font:inherit;padding:8px 14px;margin:0 6px 6px 0;border:2px solid var(--hi);background:none;color:var(--fg);cursor:pointer}button[aria-pressed=true]{background:var(--hi);color:var(--bg)}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}#g div{background:var(--card);padding:12px;border-top:4px solid var(--hi)}td,th{padding:6px 18px 6px 0;text-align:left}</style>
+<h1>E-commerce product recommender</h1><p id="s"></p><div id="b"></div><p id="p"></p><div id="g"></div><h2>Results on unseen future data</h2><table id="t"></table>
+<p>Data is synthetic. These scores show the pipeline works, not real-world sales impact.</p>
+<script>const D=__DATA__;s.textContent=`Hybrid candidates ranked by LightGBM, trained on ${D.events} simulated shopping events. Pick a shopper.`;
+function show(u){g.innerHTML=D.demo[u].map(x=>`<div><b>${x.title}</b><br>${x.category}<br>₹${x.price}</div>`).join("");p.textContent=D.past[u].length?"Past interest: "+D.past[u].join(", "):"New shopper: showing popular products (cold start)";[...b.children].forEach(e=>e.setAttribute("aria-pressed",e.textContent==u))}
+Object.keys(D.demo).forEach(u=>{const e=document.createElement("button");e.textContent=u;e.onclick=()=>show(u);b.append(e)});show("U001");
+t.innerHTML="<tr><th>Model<th>Recall@10<th>NDCG@10"+Object.entries(D.res).map(([k,v])=>`<tr><td>${k}<td>${v["Recall@10"]}<td>${v["NDCG@10"]}`).join("")</script>
